@@ -1,0 +1,58 @@
+/* src/styles.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root,
+.dark {
+  --surface-950: 9 9 11;
+  --surface-900: 24 24 27;
+  --surface-800: 39 39 42;
+  --surface-700: 63 63 70;
+  --surface-600: 82 82 91;
+
+  --ink-primary: 250 250 250;
+  --ink-secondary: 161 161 170;
+  --ink-muted: 113 113 122;
+
+  --accent: 16 185 129;
+  --accent-hover: 52 211 153;
+}
+
+.light {
+  --surface-950: 255 255 255;
+  --surface-900: 250 250 250;
+  --surface-800: 228 228 231;
+  --surface-700: 212 212 216;
+  --surface-600: 161 161 170;
+
+  --ink-primary: 24 24 27;
+  --ink-secondary: 82 82 91;
+  --ink-muted: 113 113 122;
+
+  --accent: 5 150 105;
+  --accent-hover: 4 120 87;
+}
+
+html {
+  @apply antialiased;
+  background-color: rgb(var(--surface-950));
+  color: rgb(var(--ink-primary));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection { background-color: rgb(var(--accent) / 0.25); }
+
+.shimmer-el {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-el::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 1.8s infinite;
+}

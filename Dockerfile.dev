@@ -1,0 +1,14 @@
+# frontend/Dockerfile.dev
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Angular CLI installé dans le conteneur uniquement — jamais sur la machine hôte
+RUN npm install -g @angular/cli@18
+
+# Les dépendances seront installées via docker compose run (voir étape 4)
+# On ne copie PAS le code ici : il est monté en volume pour le hot-reload
+
+EXPOSE 4200
+
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]
