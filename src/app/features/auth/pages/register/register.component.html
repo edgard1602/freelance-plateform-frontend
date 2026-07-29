@@ -1,0 +1,68 @@
+<div class="min-h-screen flex items-center justify-center bg-surface-950 px-4">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-semibold text-ink-primary tracking-tight">
+        Freelance<span class="text-accent">.</span>
+      </h1>
+      <p class="text-sm text-ink-muted mt-1">Créez votre compte</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <button
+        type="button"
+        (click)="selectRole('FREELANCER')"
+        class="rounded-lg border p-3 text-left transition-all duration-150"
+        [class]="selectedRole() === 'FREELANCER' ? 'border-accent/40 bg-accent-soft text-ink-primary' : 'border-surface-800 bg-surface-900 text-ink-secondary hover:border-surface-700'"
+      >
+        <p class="text-sm font-medium">Freelancer</p>
+        <p class="text-xs text-ink-muted mt-0.5">Je cherche des missions</p>
+      </button>
+
+      <button
+        type="button"
+        (click)="selectRole('CLIENT')"
+        class="rounded-lg border p-3 text-left transition-all duration-150"
+        [class]="selectedRole() === 'CLIENT' ? 'border-accent/40 bg-accent-soft text-ink-primary' : 'border-surface-800 bg-surface-900 text-ink-secondary hover:border-surface-700'"
+      >
+        <p class="text-sm font-medium">Client</p>
+        <p class="text-xs text-ink-muted mt-0.5">Je publie des projets</p>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-ink-secondary mb-1.5 block">Prénom</label>
+          <input type="text" formControlName="firstName" class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors" />
+        </div>
+        <div>
+          <label class="text-xs text-ink-secondary mb-1.5 block">Nom</label>
+          <input type="text" formControlName="lastName" class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors" />
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-ink-secondary mb-1.5 block">Email</label>
+        <input type="email" formControlName="email" class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors" placeholder="vous@exemple.com" />
+      </div>
+
+      <div>
+        <label class="text-xs text-ink-secondary mb-1.5 block">Mot de passe</label>
+        <input type="password" formControlName="password" class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors" placeholder="8 caractères minimum" />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="isLoading()"
+        class="w-full bg-accent hover:bg-accent-hover text-surface-950 font-medium text-sm rounded-lg py-2.5 transition-all duration-150 ease-smooth shadow-glow-accent disabled:opacity-50"
+      >
+        {{ isLoading() ? 'Création...' : 'Créer mon compte' }}
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-ink-muted mt-6">
+      Déjà un compte ?
+      <a routerLink="/login" class="text-accent hover:text-accent-hover transition-colors">Se connecter</a>
+    </p>
+  </div>
+</div>

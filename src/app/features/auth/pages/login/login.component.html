@@ -1,0 +1,52 @@
+<div class="min-h-screen flex items-center justify-center bg-surface-950 px-4">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-semibold text-ink-primary tracking-tight">
+        Freelance<span class="text-accent">.</span>
+      </h1>
+      <p class="text-sm text-ink-muted mt-1">Connectez-vous à votre espace</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+      <div>
+        <label class="text-xs text-ink-secondary mb-1.5 block">Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          class="w-full bg-surface-900 border rounded-lg px-3 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:outline-none focus:ring-1 border-surface-800 focus:border-accent/40 focus:ring-accent/20"
+          [class.border-danger]="form.get('email')?.invalid && form.get('email')?.touched"
+          placeholder="vous@exemple.com"
+        />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <p class="text-xs text-danger mt-1">Email invalide</p>
+        }
+      </div>
+
+      <div>
+        <label class="text-xs text-ink-secondary mb-1.5 block">Mot de passe</label>
+        <input
+          type="password"
+          formControlName="password"
+          class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors duration-150"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="isLoading()"
+        class="w-full bg-accent hover:bg-accent-hover text-surface-950 font-medium text-sm rounded-lg py-2.5 transition-all duration-150 ease-smooth shadow-glow-accent disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+      >
+        @if (isLoading()) {
+          <lucide-icon name="loader-2" class="w-4 h-4 animate-spin" [strokeWidth]="2"></lucide-icon>
+        }
+        Se connecter
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-ink-muted mt-6">
+      Pas encore de compte ?
+      <a routerLink="/register" class="text-accent hover:text-accent-hover transition-colors">Créer un compte</a>
+    </p>
+  </div>
+</div>
