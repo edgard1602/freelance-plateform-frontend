@@ -1,0 +1,11 @@
+<div class="flex gap-2">
+  @for (opt of options; track opt.label) {
+    <button
+      (click)="statusChange.emit(opt.value)"
+      class="text-xs px-3 py-1.5 rounded-full border transition-colors duration-150"
+      [class]="selected() === opt.value ? 'bg-accent-soft text-accent border-accent/20' : 'bg-surface-900 text-ink-secondary border-surface-800 hover:border-surface-700'"
+    >
+      {{ opt.label }}
+    </button>
+  }
+</div>

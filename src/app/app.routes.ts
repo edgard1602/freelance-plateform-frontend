@@ -10,4 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/pages/login/login.component').then(m => m.LoginComponent),
     // ⚠️ placeholder temporaire — sera remplacé par ShellComponent + DashboardHomeComponent dans feat/dashboard-theme
   },
+
+  {
+    path: 'projects',
+    canActivate: [authGuard],
+    loadChildren: () => import('./features/projects/projects.routes').then(m => m.PROJECTS_ROUTES),
+  },
 ];

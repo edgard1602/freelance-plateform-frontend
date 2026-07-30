@@ -38,7 +38,8 @@
         class="w-full bg-accent hover:bg-accent-hover text-surface-950 font-medium text-sm rounded-lg py-2.5 transition-all duration-150 ease-smooth shadow-glow-accent disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         @if (isLoading()) {
-          <lucide-icon name="loader-2" class="w-4 h-4 animate-spin" [strokeWidth]="2"></lucide-icon>
+          <!-- login.component.html -->
+          <lucide-icon [img]="LoaderCircle" class="w-4 h-4 animate-spin" [strokeWidth]="2"></lucide-icon>
         }
         Se connecter
       </button>

@@ -1,10 +1,12 @@
+// src/app/features/auth/services/auth.service.ts
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap, map, catchError, of } from 'rxjs';
 import { TokenStorageService } from '../../../core/services/token-storage.service';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { UserDto } from '../../../core/models/user.model';
+import { SKIP_ERROR_TOAST } from '../../../core/interceptors/http-context.tokens';
 
 interface AuthResponse {
   accessToken: string;
@@ -46,18 +48,25 @@ export class AuthService {
     );
   }
 
-  /** Appelé par authInterceptor sur AUTH_002, et au bootstrap de l'app */
-  refreshToken(): Observable<string> {
-    return this.http.post<ApiResponse<AuthResponse>>(`${this.baseUrl}/refresh`, {}, { withCredentials: true }).pipe(
+  /**
+   * Appelé par authInterceptor (retry sur AUTH_002 en cours de session) ET par bootstrapSession() au démarrage.
+   * Le contexte optionnel permet de faire taire error.interceptor pour l'appel de démarrage spécifiquement.
+   */
+  refreshToken(context?: HttpContext): Observable<string> {
+    return this.http.post<ApiResponse<AuthResponse>>(`${this.baseUrl}/refresh`, {}, {
+      withCredentials: true,
+      context: context ?? new HttpContext(),
+    }).pipe(
       map(res => res.data),
       tap(({ accessToken, user }) => this.tokenStorage.setSession(accessToken, user)),
       map(({ accessToken }) => accessToken)
     );
   }
 
-  /** Tentative silencieuse au démarrage — restaure la session si le cookie refresh est encore valide */
+  /** Tentative silencieuse au démarrage — aucun toast même en cas d'échec (AUTH_003 normal si pas encore connecté) */
   bootstrapSession(): Observable<boolean> {
-    return this.refreshToken().pipe(
+    const silentContext = new HttpContext().set(SKIP_ERROR_TOAST, true);
+    return this.refreshToken(silentContext).pipe(
       map(() => true),
       catchError(() => of(false))
     );

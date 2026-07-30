@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { LucideAngularModule } from 'lucide-angular';
+import { LucideAngularModule, LoaderCircle } from 'lucide-angular';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
@@ -13,6 +13,7 @@ import { ToastService } from '../../../../core/services/toast.service';
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
+  readonly LoaderCircle = LoaderCircle;
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private toast = inject(ToastService);
