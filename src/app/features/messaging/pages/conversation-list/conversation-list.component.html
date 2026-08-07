@@ -1,0 +1,69 @@
+@for (conv of conversations(); track conv.userId) {
+
+  <button
+    (click)="openConversation(conv)"
+    class="w-full flex items-center gap-3 px-4 py-3 hover:bg-surface-900/60 transition-colors border-b border-surface-900 text-left"
+  >
+
+    <div class="relative shrink-0">
+
+      <div
+        class="w-9 h-9 rounded-full bg-surface-800 flex items-center justify-center text-xs text-ink-secondary"
+      >
+        {{ conv.userName[0] }}
+      </div>
+
+
+      @if (conv.online) {
+
+        <span
+          class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-accent border-2 border-surface-950"
+        ></span>
+
+      }
+
+    </div>
+
+
+
+    <div class="flex-1 min-w-0">
+
+      <div class="flex items-center justify-between gap-2">
+
+        <p class="text-sm text-ink-primary truncate">
+          {{ conv.userName }}
+        </p>
+
+
+        <span
+          class="text-[10px] text-ink-muted shrink-0"
+        >
+          {{ conv.lastMessageAt | date:'HH:mm' }}
+        </span>
+
+      </div>
+
+
+
+      <p class="text-xs text-ink-muted truncate">
+        {{ conv.lastMessage }}
+      </p>
+
+    </div>
+
+
+
+    @if (conv.unreadCount > 0) {
+
+      <span
+        class="min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-surface-950 text-[10px] font-semibold flex items-center justify-center shrink-0"
+      >
+        {{ conv.unreadCount > 9 ? '9+' : conv.unreadCount }}
+      </span>
+
+    }
+
+
+  </button>
+
+}

@@ -1,0 +1,29 @@
+<div class="flex" [class.justify-end]="isMine()" [class.justify-start]="!isMine()">
+  <div
+    class="max-w-[75%] rounded-2xl px-4 py-2.5 text-sm animate-fade-in-up"
+    [class]="isMine() ? 'bg-accent text-surface-950 rounded-br-sm' : 'bg-surface-800 text-ink-primary rounded-bl-sm'"
+  >
+    <p class="whitespace-pre-wrap break-words">{{ message().content }}</p>
+
+    <div class="flex items-center gap-1 mt-1" [class.justify-end]="isMine()">
+      <span class="text-[10px]" [class]="isMine() ? 'text-surface-950/60' : 'text-ink-muted'">
+        {{ message().createdAt | date:'HH:mm' }}
+      </span>
+      @if (isMine()) {
+
+        @if (message().status === 'SENDING') {
+          <span class="text-[10px] opacity-60">⏳</span>
+        }
+
+        @if (message().status === 'SENT') {
+          <span class="text-[10px] opacity-60">✓</span>
+        }
+
+        @if (message().status === 'READ') {
+          <span class="text-[10px] text-blue-400">✓✓</span>
+        }
+
+      }
+    </div>
+  </div>
+</div>

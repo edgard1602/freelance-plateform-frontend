@@ -1,9 +1,10 @@
 /* src/styles.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root,
 .dark {
@@ -43,12 +44,15 @@ html {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-::selection { background-color: rgb(var(--accent) / 0.25); }
+::selection {
+  background-color: rgb(var(--accent) / 0.25);
+}
 
 .shimmer-el {
   position: relative;
   overflow: hidden;
 }
+
 .shimmer-el::after {
   content: '';
   position: absolute;

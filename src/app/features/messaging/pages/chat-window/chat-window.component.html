@@ -1,0 +1,22 @@
+<div class="flex flex-col h-full bg-surface-950">
+  <div class="flex items-center gap-3 px-5 h-14 border-b border-surface-800 shrink-0">
+    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent/30 to-info/30 flex items-center justify-center text-xs font-medium text-ink-primary">
+      {{ interlocutorName()[0] || '?' }}
+    </div>
+    <p class="text-sm font-medium text-ink-primary">{{ interlocutorName() || 'Conversation' }}</p>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-4 py-4 space-y-2">
+    @if (messages().length === 0) {
+      <div class="h-full flex items-center justify-center">
+        <p class="text-xs text-ink-muted">Aucun message pour l'instant. Envoyez le premier !</p>
+      </div>
+    }
+    @for (msg of messages(); track msg.id) {
+      <app-message-bubble [message]="msg" />
+    }
+    <div #scrollAnchor></div>
+  </div>
+
+  <app-message-input (send)="onSend($event)" />
+</div>
