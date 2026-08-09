@@ -1,15 +1,17 @@
-export type ProjectStatus = 'OPEN' | 'IN_PROGRESS' | 'CLOSED';
+export type ProjectStatus = 'DRAFT' | 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 
 export interface ProjectDto {
   id: string;
   title: string;
   description: string;
-  budget: number;
+  budgetMin: number | null;
+  budgetMax: number | null;
+  deadline: string | null;
   status: ProjectStatus;
-  skills: string[];
+  clientId: string;
   clientName: string;
+  skills: string[];
   createdAt: string;
-  applicationsCount: number;
 }
 
 export interface ProjectFilters {
@@ -20,4 +22,13 @@ export interface ProjectFilters {
   maxBudget?: number;
   page: number;
   size: number;
+}
+
+export interface CreateProjectRequest {
+  title: string;
+  description: string;
+  budgetMin?: number | null;
+  budgetMax?: number | null;
+  deadline?: string | null;
+  skillIds?: string[];
 }

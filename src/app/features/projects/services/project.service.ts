@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { ApiResponse, PageResponse } from '../../../core/models/api-response.model';
-import { ProjectDto, ProjectFilters } from '../models/project.model';
+import { ProjectDto, ProjectFilters, CreateProjectRequest } from '../models/project.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
@@ -14,7 +14,7 @@ export class ProjectService {
       .set('page', filters.page)
       .set('size', filters.size);
 
-    if (filters.query) params = params.set('q', filters.query);
+    if (filters.query) params = params.set('query', filters.query);
     if (filters.status) params = params.set('status', filters.status);
     if (filters.minBudget != null) params = params.set('minBudget', filters.minBudget);
     if (filters.maxBudget != null) params = params.set('maxBudget', filters.maxBudget);
@@ -27,6 +27,12 @@ export class ProjectService {
 
   getById(id: string): Observable<ProjectDto> {
     return this.http.get<ApiResponse<ProjectDto>>(`${this.baseUrl}/${id}`).pipe(
+      map(res => res.data)
+    );
+  }
+
+  create(request: CreateProjectRequest): Observable<ProjectDto> {
+    return this.http.post<ApiResponse<ProjectDto>>(this.baseUrl, request).pipe(
       map(res => res.data)
     );
   }

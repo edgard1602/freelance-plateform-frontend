@@ -1,12 +1,22 @@
 <a
-  [routerLink]="['/projects', project().id]"
+[routerLink]="['/projects', project().id]"
   class="block bg-surface-900 border border-surface-800 rounded-lg p-5 transition-all duration-200 ease-smooth hover:border-surface-700 hover:shadow-card-hover hover:-translate-y-[1px]"
 >
   <div class="flex items-start justify-between mb-3">
     <span class="text-xs px-2 py-1 rounded-full border" [class]="statusTokens[project().status].class">
       {{ statusTokens[project().status].label }}
     </span>
-    <span class="text-sm font-medium text-ink-primary">{{ project().budget | currency:'XOF':'symbol':'1.0-0' }}</span>
+    <span class="text-sm font-medium text-ink-primary">
+      @if (project().budgetMin != null && project().budgetMax != null) {
+        {{ project().budgetMin | currency:'XOF':'symbol':'1.0-0' }} – {{ project().budgetMax | currency:'XOF':'symbol':'1.0-0' }}
+      } @else if (project().budgetMax != null) {
+        Jusqu'à {{ project().budgetMax | currency:'XOF':'symbol':'1.0-0' }}
+      } @else if (project().budgetMin != null) {
+        À partir de {{ project().budgetMin | currency:'XOF':'symbol':'1.0-0' }}
+      } @else {
+        Budget à négocier
+      }
+    </span>
   </div>
 
   <h3 class="text-sm font-semibold text-ink-primary mb-1.5 line-clamp-1">{{ project().title }}</h3>
@@ -23,6 +33,5 @@
 
   <div class="flex items-center justify-between text-xs text-ink-muted pt-3 border-t border-surface-800">
     <span>{{ project().clientName }}</span>
-    <span>{{ project().applicationsCount }} candidature{{ project().applicationsCount > 1 ? 's' : '' }}</span>
   </div>
 </a>

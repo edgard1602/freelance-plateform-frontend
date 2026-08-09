@@ -2,7 +2,7 @@ import { Component, inject, signal, effect, computed } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { LucideAngularModule } from 'lucide-angular';
+import { LucideAngularModule, Search, SearchX, ChevronLeft, ChevronRight } from 'lucide-angular';
 import { ProjectService } from '../../services/project.service';
 import { ProjectDto, ProjectStatus } from '../../models/project.model';
 import { ProjectCardComponent } from '../../components/project-card/project-card.component';
@@ -17,6 +17,11 @@ import { ProjectFiltersComponent } from '../../components/project-filters/projec
 })
 export class ProjectListComponent {
   private projectService = inject(ProjectService);
+
+  readonly Search = Search;
+  readonly SearchX = SearchX;
+  readonly ChevronLeft = ChevronLeft;
+  readonly ChevronRight = ChevronRight;
 
   searchControl = new FormControl('', { nonNullable: true });
   private searchQuery = toSignal(
@@ -43,7 +48,7 @@ export class ProjectListComponent {
       const status = this.statusFilter();
       const page = this.currentPage();
       this.fetchProjects(query, status, page);
-    });
+    }, { allowSignalWrites: true });
   }
 
   private fetchProjects(query: string, status: ProjectStatus | undefined, page: number): void {

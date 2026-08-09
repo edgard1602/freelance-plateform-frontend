@@ -1,0 +1,106 @@
+@if (loading()) {
+  <div class="max-w-3xl mx-auto px-4 py-10 animate-pulse">
+    <div class="h-4 w-24 bg-surface-800 rounded mb-6"></div>
+    <div class="h-7 w-2/3 bg-surface-800 rounded mb-4"></div>
+    <div class="h-4 w-full bg-surface-800 rounded mb-2"></div>
+    <div class="h-4 w-5/6 bg-surface-800 rounded mb-2"></div>
+    <div class="h-4 w-3/4 bg-surface-800 rounded"></div>
+  </div>
+} @else if (notFound()) {
+  <div class="max-w-md mx-auto px-4 py-16 text-center">
+    <lucide-icon [img]="TriangleAlert" class="mx-auto mb-4 text-ink-muted" [size]="32"></lucide-icon>
+    <p class="text-sm text-ink-secondary mb-4">Ce projet n'existe pas ou a été supprimé.</p>
+    <a routerLink="/projects" class="text-sm text-accent hover:underline">Retour au catalogue</a>
+  </div>
+} @else if (project()) {
+  @if (project(); as proj) {
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <a routerLink="/projects" class="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink-secondary mb-6">
+        <lucide-icon [img]="ChevronLeft" [size]="14"></lucide-icon>
+        Retour au catalogue
+      </a>
+
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h1 class="text-xl font-semibold text-ink-primary">{{ proj.title }}</h1>
+        <span class="text-xs px-2 py-1 rounded-full border shrink-0" [class]="statusTokens[proj.status].class">
+          {{ statusTokens[proj.status].label }}
+        </span>
+      </div>
+
+      <p class="text-xs text-ink-muted mb-8">Publié par {{ proj.clientName }} · {{ proj.createdAt | date:'d MMMM y' }}</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-8 p-4 bg-surface-900 border border-surface-800 rounded-lg">
+        <div>
+          <p class="text-[11px] text-ink-muted mb-1">Budget</p>
+          <p class="text-sm font-medium text-ink-primary">
+            @if (proj.budgetMin != null && proj.budgetMax != null) {
+              {{ proj.budgetMin | currency:'XOF':'symbol':'1.0-0' }} – {{ proj.budgetMax | currency:'XOF':'symbol':'1.0-0' }}
+            } @else if (proj.budgetMax != null) {
+              Jusqu'à {{ proj.budgetMax | currency:'XOF':'symbol':'1.0-0' }}
+            } @else if (proj.budgetMin != null) {
+              À partir de {{ proj.budgetMin | currency:'XOF':'symbol':'1.0-0' }}
+            } @else {
+              À négocier
+            }
+          </p>
+        </div>
+        <div>
+          <p class="text-[11px] text-ink-muted mb-1">Échéance</p>
+          <p class="text-sm font-medium text-ink-primary">
+            {{ proj.deadline ? (proj.deadline | date:'d MMMM y') : 'Non spécifiée' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <p class="text-[11px] text-ink-muted mb-2">Description</p>
+        <p class="text-sm text-ink-secondary whitespace-pre-line leading-relaxed">{{ proj.description }}</p>
+      </div>
+
+      @if (proj.skills.length > 0) {
+        <div class="mb-8">
+          <p class="text-[11px] text-ink-muted mb-2">Compétences requises</p>
+          <div class="flex flex-wrap gap-1.5">
+            @for (skill of proj.skills; track skill) {
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-surface-800 text-ink-secondary">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+
+      @if (isOwner()) {
+        <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg text-xs text-ink-muted">
+          Vous êtes le propriétaire de ce projet.
+        </div>
+      } @else if (isFreelancer()) {
+        @if (alreadyApplied()) {
+          <div class="flex items-center gap-2 p-4 bg-accent-soft border border-accent/20 rounded-lg text-sm text-accent">
+            <lucide-icon [img]="CircleCheck" [size]="16"></lucide-icon>
+            Vous avez déjà postulé à ce projet.
+          </div>
+        } @else if (proj.status !== 'OPEN') {
+          <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg text-xs text-ink-muted">
+            Ce projet n'accepte plus de candidatures.
+          </div>
+        } @else {
+          <button
+            type="button"
+            (click)="openApplicationModal()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-90 transition-opacity"
+          >
+            Postuler à ce projet
+          </button>
+        }
+      }
+
+      @if (showApplicationModal()) {
+        <app-application-modal
+          [projectId]="proj.id"
+          (closed)="onApplicationClosed()"
+          (applied)="onApplicationSent($event)"
+          (alreadyApplied)="onAlreadyApplied()"
+        />
+      }
+    </div>
+  }
+}

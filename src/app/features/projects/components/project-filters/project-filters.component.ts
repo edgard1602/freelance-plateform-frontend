@@ -14,6 +14,6 @@ export class ProjectFiltersComponent {
     { label: 'Tous', value: undefined },
     { label: 'Ouvert', value: 'OPEN' },
     { label: 'En cours', value: 'IN_PROGRESS' },
-    { label: 'Fermé', value: 'CLOSED' },
+    { label: 'Terminé', value: 'COMPLETED' },
   ];
 }

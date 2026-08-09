@@ -1,5 +1,26 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '../../core/guards/auth.guard';
+import { roleGuard } from '../../core/guards/role.guard';
 
 export const PROJECTS_ROUTES: Routes = [
-  { path: '', loadComponent: () => import('./pages/project-list/project-list.component').then(m => m.ProjectListComponent) },
+  {
+    path: '',
+    loadComponent: () => import('./pages/project-list/project-list.component').then(m => m.ProjectListComponent),
+  },
+  {
+    path: 'create',
+    loadComponent: () => import('./pages/project-create/project-create.component').then(m => m.ProjectCreateComponent),
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['CLIENT'] },
+  },
+  {
+    path: 'my-applications',
+    loadComponent: () => import('./pages/my-applications/my-applications.component').then(m => m.MyApplicationsComponent),
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['FREELANCER'] },
+  },
+  {
+    path: ':id',
+    loadComponent: () => import('./pages/project-detail/project-detail.component').then(m => m.ProjectDetailComponent),
+  },
 ];

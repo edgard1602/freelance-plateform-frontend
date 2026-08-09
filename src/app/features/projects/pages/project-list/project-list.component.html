@@ -10,7 +10,7 @@
   </div>
 
   <div class="relative mb-4">
-    <lucide-icon name="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" [strokeWidth]="1.75"></lucide-icon>
+    <lucide-icon [img]="Search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" [strokeWidth]="1.75"></lucide-icon>
     <input
       [formControl]="searchControl"
       type="text"
@@ -32,7 +32,7 @@
       </div>
     } @else if (projects().length === 0) {
       <div class="col-span-full flex flex-col items-center py-16 animate-fade-in-up">
-        <lucide-icon name="search-x" class="w-8 h-8 text-ink-muted mb-3" [strokeWidth]="1.5"></lucide-icon>
+        <lucide-icon [img]="SearchX" class="w-8 h-8 text-ink-muted mb-3" [strokeWidth]="1.5"></lucide-icon>
         <p class="text-sm text-ink-secondary">Aucun projet ne correspond à votre recherche.</p>
       </div>
     } @else {
@@ -49,7 +49,7 @@
         [disabled]="currentPage() === 0"
         class="w-8 h-8 flex items-center justify-center rounded-lg border border-surface-800 text-ink-secondary hover:bg-surface-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
-        <lucide-icon name="chevron-left" class="w-4 h-4" [strokeWidth]="1.75"></lucide-icon>
+        <lucide-icon [img]="ChevronLeft" class="w-4 h-4" [strokeWidth]="1.75"></lucide-icon>
       </button>
 
       @for (p of pagesArray(); track p) {
@@ -67,7 +67,7 @@
         [disabled]="currentPage() === totalPages() - 1"
         class="w-8 h-8 flex items-center justify-center rounded-lg border border-surface-800 text-ink-secondary hover:bg-surface-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
       >
-        <lucide-icon name="chevron-right" class="w-4 h-4" [strokeWidth]="1.75"></lucide-icon>
+        <lucide-icon [img]="ChevronRight" class="w-4 h-4" [strokeWidth]="1.75"></lucide-icon>
       </button>
     </div>
   }
