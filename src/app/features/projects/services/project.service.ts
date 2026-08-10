@@ -31,6 +31,13 @@ export class ProjectService {
     );
   }
 
+  getMyProjects(page: number, size: number): Observable<PageResponse<ProjectDto>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<ApiResponse<PageResponse<ProjectDto>>>(`${this.baseUrl}/my`, { params }).pipe(
+      map(res => res.data)
+    );
+  }
+
   create(request: CreateProjectRequest): Observable<ProjectDto> {
     return this.http.post<ApiResponse<ProjectDto>>(this.baseUrl, request).pipe(
       map(res => res.data)

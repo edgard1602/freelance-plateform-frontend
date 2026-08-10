@@ -10,14 +10,22 @@ export const PROJECTS_ROUTES: Routes = [
   {
     path: 'create',
     loadComponent: () => import('./pages/project-create/project-create.component').then(m => m.ProjectCreateComponent),
-    canActivate: [authGuard, roleGuard],
-    data: { roles: ['CLIENT'] },
+    canActivate: [authGuard, roleGuard(['CLIENT'])],
   },
   {
     path: 'my-applications',
     loadComponent: () => import('./pages/my-applications/my-applications.component').then(m => m.MyApplicationsComponent),
-    canActivate: [authGuard, roleGuard],
-    data: { roles: ['FREELANCER'] },
+    canActivate: [authGuard, roleGuard(['FREELANCER'])],
+  },
+  {
+    path: 'my',
+    loadComponent: () => import('./pages/my-projects/my-projects.component').then(m => m.MyProjectsComponent),
+    canActivate: [authGuard, roleGuard(['CLIENT'])],
+  },
+  {
+    path: ':id/applications',
+    loadComponent: () => import('./pages/project-applications/project-applications.component').then(m => m.ProjectApplicationsComponent),
+    canActivate: [authGuard, roleGuard(['CLIENT'])],
   },
   {
     path: ':id',
