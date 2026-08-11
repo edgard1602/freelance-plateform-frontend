@@ -1,0 +1,75 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" (click)="close()">
+  <div class="w-full max-w-sm bg-surface-900 border border-surface-800 rounded-lg p-6" (click)="$event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-sm font-semibold text-ink-primary">Évaluer {{ revieweeName() }}</h2>
+      <button type="button" (click)="close()" class="text-ink-muted hover:text-ink-secondary">
+        <lucide-icon [img]="X" [size]="18"></lucide-icon>
+      </button>
+    </div>
+
+    @if (alreadyReviewed()) {
+      <p class="text-sm text-ink-secondary mb-5">Vous avez déjà évalué ce contrat.</p>
+      <button
+        type="button"
+        (click)="close()"
+        class="w-full px-4 py-2 rounded-lg bg-surface-800 text-ink-primary text-sm font-medium hover:bg-surface-700 transition-colors"
+      >
+        Fermer
+      </button>
+    } @else {
+      <form (submit)="onSubmit($event)" class="space-y-4">
+        <div class="flex justify-center gap-1.5 py-2">
+          @for (star of stars; track star) {
+            <button
+              type="button"
+              (click)="setRating(star)"
+              (mouseenter)="hoverRating.set(star)"
+              (mouseleave)="hoverRating.set(0)"
+              class="transition-transform hover:scale-110"
+            >
+              <lucide-icon
+                [img]="Star"
+                [size]="28"
+                [class]="(hoverRating() || rating()) >= star ? 'text-accent fill-accent' : 'text-surface-700'"
+              ></lucide-icon>
+            </button>
+          }
+        </div>
+
+        <div>
+          <label class="block text-xs text-ink-muted mb-1.5" for="comment">Commentaire (optionnel)</label>
+          <textarea
+            id="comment"
+            rows="4"
+            [value]="comment()"
+            (input)="onCommentInput($event)"
+            placeholder="Partagez votre expérience de collaboration..."
+            class="w-full px-3 py-2 rounded-lg bg-surface-800 border border-surface-700 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-accent resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button
+            type="button"
+            (click)="close()"
+            class="flex-1 px-4 py-2 rounded-lg bg-surface-800 text-ink-primary text-sm font-medium hover:bg-surface-700 transition-colors"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            [disabled]="submitting() || rating() === 0"
+            class="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          >
+            @if (submitting()) {
+              <lucide-icon [img]="LoaderCircle" [size]="14" class="animate-spin"></lucide-icon>
+            } @else {
+              <lucide-icon [img]="Send" [size]="14"></lucide-icon>
+            }
+            Envoyer
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

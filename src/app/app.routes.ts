@@ -28,4 +28,9 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/notifications/pages/notification-list/notification-list.component').then(m => m.NotificationListComponent),
   },
+  {
+    path: 'contracts',
+    canActivate: [authGuard],
+    loadChildren: () => import('./features/contracts/contracts.routes').then(m => m.CONTRACTS_ROUTES),
+  },
 ];

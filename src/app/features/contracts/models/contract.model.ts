@@ -10,6 +10,8 @@ export interface ContractDto {
   freelancerName: string;
   agreedRate: number | null;
   status: ContractStatus;
+  clientConfirmedCompletion: boolean;
+  freelancerConfirmedCompletion: boolean;
   startedAt: string;
   completedAt: string | null;
   createdAt: string;

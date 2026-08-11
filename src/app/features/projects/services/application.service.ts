@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { ApiResponse, PageResponse } from '../../../core/models/api-response.model';
 import { ApplicationDto, CreateApplicationRequest } from '../models/application.model';
-import { ContractDto } from '../models/contract.model';
+import { ContractDto } from '../../contracts/models/contract.model';
 
 @Injectable({ providedIn: 'root' })
 export class ApplicationService {
