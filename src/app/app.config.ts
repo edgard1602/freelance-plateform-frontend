@@ -3,8 +3,7 @@ import { ApplicationConfig, APP_INITIALIZER, inject, provideZoneChangeDetection,
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { LucideAngularModule, LoaderCircle, Search, Bell, MessageSquare, X, Star, Check, ChevronLeft, ChevronRight, SearchX, TriangleAlert, Info, CircleCheck, CircleX, Send,Plus, FolderOpen, Inbox } from 'lucide-angular';
-
+import { LucideAngularModule, LoaderCircle, Search, Bell, MessageSquare, X, Star, Check, ChevronLeft, ChevronRight, SearchX, TriangleAlert, Info, CircleCheck, CircleX, Send, Plus, FolderOpen, Inbox, Clock, FileText, LayoutDashboard, LogOut, User, Sun, Moon } from 'lucide-angular';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
@@ -23,7 +22,8 @@ export const appConfig: ApplicationConfig = {
     { provide: APP_INITIALIZER, useFactory: initializeAuth, multi: true },
     importProvidersFrom(LucideAngularModule.pick({
       LoaderCircle, Search, Bell, MessageSquare, X, Star, Check,
-      ChevronLeft, ChevronRight, SearchX, TriangleAlert, Info, CircleCheck, CircleX, Send, Plus, FolderOpen, Inbox
+      ChevronLeft, ChevronRight, SearchX, TriangleAlert, Info, CircleCheck, CircleX, Send,
+      Plus, FolderOpen, Inbox, Clock, FileText, LayoutDashboard, LogOut, User, Sun, Moon
     })),
   ],
 };

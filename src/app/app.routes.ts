@@ -5,32 +5,30 @@ export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: '', loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES) },
   {
-    path: 'dashboard',
+    path: '',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/auth/pages/login/login.component').then(m => m.LoginComponent),
-    // ⚠️ placeholder temporaire — sera remplacé par ShellComponent + DashboardHomeComponent dans feat/dashboard-theme
-  },
-
-  {
-    path: 'projects',
-    canActivate: [authGuard],
-    loadChildren: () => import('./features/projects/projects.routes').then(m => m.PROJECTS_ROUTES),
-  },
-
-  {
-    path: 'messages',
-    canActivate: [authGuard],
-    loadChildren: () => import('./features/messaging/messaging.routes').then(m => m.MESSAGING_ROUTES),
-  },
-
-  {
-    path: 'notifications',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/notifications/pages/notification-list/notification-list.component').then(m => m.NotificationListComponent),
-  },
-  {
-    path: 'contracts',
-    canActivate: [authGuard],
-    loadChildren: () => import('./features/contracts/contracts.routes').then(m => m.CONTRACTS_ROUTES),
+    loadComponent: () => import('./layout/shell/shell.component').then(m => m.ShellComponent),
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./layout/pages/dashboard-home/dashboard-home.component').then(m => m.DashboardHomeComponent),
+      },
+      {
+        path: 'projects',
+        loadChildren: () => import('./features/projects/projects.routes').then(m => m.PROJECTS_ROUTES),
+      },
+      {
+        path: 'messages',
+        loadChildren: () => import('./features/messaging/messaging.routes').then(m => m.MESSAGING_ROUTES),
+      },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./features/notifications/pages/notification-list/notification-list.component').then(m => m.NotificationListComponent),
+      },
+      {
+        path: 'contracts',
+        loadChildren: () => import('./features/contracts/contracts.routes').then(m => m.CONTRACTS_ROUTES),
+      },
+    ],
   },
 ];

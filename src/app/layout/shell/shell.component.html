@@ -1,0 +1,86 @@
+<div class="min-h-screen bg-surface-950">
+  <aside class="fixed inset-y-0 left-0 w-60 flex flex-col bg-surface-950 border-r border-surface-800 z-40">
+    <div class="px-5 py-6">
+      <span class="text-base font-semibold text-ink-primary tracking-tight">Freelance</span>
+    </div>
+
+    <nav class="flex-1 px-3 space-y-0.5">
+      @for (item of navItems(); track item.path) {
+        
+        <a  [routerLink]="item.path"
+          routerLinkActive="bg-surface-800 text-ink-primary"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-ink-secondary hover:bg-surface-900 hover:text-ink-primary transition-colors"
+        >
+          <lucide-icon [img]="item.icon" [size]="16"></lucide-icon>
+          {{ item.label }}
+        </a>
+      }
+
+      
+      <a  routerLink="/notifications"
+        routerLinkActive="bg-surface-800 text-ink-primary"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-ink-secondary hover:bg-surface-900 hover:text-ink-primary transition-colors"
+      >
+        <span class="flex items-center gap-2.5">
+          <lucide-icon [img]="Bell" [size]="16"></lucide-icon>
+          Notifications
+        </span>
+        @if (unreadCount() > 0) {
+          <span class="text-[10px] min-w-[18px] h-[18px] flex items-center justify-center px-1 rounded-full bg-accent text-white font-medium">
+            {{ unreadCount() > 9 ? '9+' : unreadCount() }}
+          </span>
+        }
+      </a>
+    </nav>
+
+    <div class="px-3 py-3 border-t border-surface-800">
+      <button
+        type="button"
+        (click)="onToggleTheme()"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-ink-secondary hover:bg-surface-900 hover:text-ink-primary transition-colors mb-1"
+      >
+        <span class="flex items-center gap-2.5">
+          <lucide-icon [img]="theme() === 'dark' ? Moon : Sun" [size]="16"></lucide-icon>
+          {{ theme() === 'dark' ? 'Mode sombre' : 'Mode clair' }}
+        </span>
+        <div
+          class="w-9 h-5 rounded-full relative transition-colors shrink-0"
+          [class]="theme() === 'dark' ? 'bg-surface-700' : 'bg-accent'"
+        >
+          <div
+            class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform"
+            [class]="theme() === 'dark' ? 'translate-x-0' : 'translate-x-4'"
+          ></div>
+        </div>
+      </button>
+    </div>
+
+    <div class="px-3 py-4 border-t border-surface-800">
+      <div class="flex items-center gap-2.5 px-3 py-2 mb-1">
+        <div class="w-7 h-7 rounded-full bg-surface-800 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="User" [size]="14" class="text-ink-muted"></lucide-icon>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-ink-primary truncate">
+            {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
+          </p>
+          <p class="text-[11px] text-ink-muted truncate">{{ currentUser()?.email }}</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="onLogout()"
+        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-ink-secondary hover:bg-surface-900 hover:text-danger transition-colors"
+      >
+        <lucide-icon [img]="LogOut" [size]="16"></lucide-icon>
+        Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <main class="ml-60 min-h-screen">
+    <router-outlet />
+  </main>
+</div>

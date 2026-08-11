@@ -1,0 +1,37 @@
+<div class="max-w-3xl mx-auto px-4 py-10">
+  <h1 class="text-xl font-semibold text-ink-primary mb-1">
+    Bonjour, {{ currentUser()?.firstName }} 👋
+  </h1>
+  <p class="text-sm text-ink-muted mb-8">Voici un aperçu de votre activité.</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    @if (currentUser()?.role === 'CLIENT') {
+      <a routerLink="/projects/my" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+        <p class="text-sm font-medium text-ink-primary mb-1">Mes projets</p>
+        <p class="text-xs text-ink-muted">Gérer vos projets publiés et leurs candidatures</p>
+      </a>
+      <a routerLink="/projects/create" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+        <p class="text-sm font-medium text-ink-primary mb-1">Publier un projet</p>
+        <p class="text-xs text-ink-muted">Trouvez le freelance idéal pour votre besoin</p>
+      </a>
+    } @else {
+      <a routerLink="/projects" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+        <p class="text-sm font-medium text-ink-primary mb-1">Parcourir le catalogue</p>
+        <p class="text-xs text-ink-muted">Découvrez les projets qui correspondent à vos compétences</p>
+      </a>
+      <a routerLink="/projects/my-applications" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+        <p class="text-sm font-medium text-ink-primary mb-1">Mes candidatures</p>
+        <p class="text-xs text-ink-muted">Suivez l'état de vos candidatures envoyées</p>
+      </a>
+    }
+
+    <a routerLink="/contracts/my" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+      <p class="text-sm font-medium text-ink-primary mb-1">Mes contrats</p>
+      <p class="text-xs text-ink-muted">Confirmez la fin de vos contrats en cours</p>
+    </a>
+    <a routerLink="/messages" class="p-5 bg-surface-900 border border-surface-800 rounded-lg hover:border-surface-700 transition-colors">
+      <p class="text-sm font-medium text-ink-primary mb-1">Messages</p>
+      <p class="text-xs text-ink-muted">Discutez avec vos clients ou freelances</p>
+    </a>
+  </div>
+</div>
