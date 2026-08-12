@@ -1,0 +1,88 @@
+@if (loading()) {
+  <div class="max-w-2xl mx-auto px-4 py-10 animate-pulse">
+    <div class="h-6 w-40 bg-surface-800 rounded mb-4"></div>
+    <div class="h-32 bg-surface-900 border border-surface-800 rounded-lg"></div>
+  </div>
+} @else if (notFound()) {
+  <div class="max-w-md mx-auto px-4 py-16 text-center">
+    <lucide-icon [img]="TriangleAlert" class="mx-auto mb-4 text-ink-muted" [size]="32"></lucide-icon>
+    <p class="text-sm text-ink-secondary">Ce profil n'existe pas.</p>
+  </div>
+} @else if (profile()) {
+  @if (profile(); as p) {
+    <div class="max-w-2xl mx-auto px-4 py-10">
+      <button type="button" (click)="goBack()" class="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink-secondary mb-6">
+        <lucide-icon [img]="ChevronLeft" [size]="14"></lucide-icon>
+        Retour
+      </button>
+
+      <div class="p-5 bg-surface-900 border border-surface-800 rounded-lg mb-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <h1 class="text-lg font-semibold text-ink-primary">{{ p.fullName }}</h1>
+            <p class="text-xs text-ink-muted mt-0.5">Membre depuis {{ p.memberSince | date:'MMMM y' }}</p>
+          </div>
+          <app-rating-stars [rating]="p.avgRating" [totalReviews]="p.totalReviews" />
+        </div>
+
+        <button
+          type="button"
+          (click)="sendMessage(p)"
+          class="inline-flex items-center gap-1.5 px-4 py-2 mb-4 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          <lucide-icon [img]="MessageSquare" [size]="14"></lucide-icon>
+          Envoyer un message
+        </button>
+
+        @if (p.freelancerProfile; as fp) {
+          @if (fp.bio) {
+            <p class="text-sm text-ink-secondary leading-relaxed mb-4">{{ fp.bio }}</p>
+          }
+
+          <div class="flex flex-wrap gap-4 mb-4 text-xs text-ink-muted">
+            @if (fp.location) {
+              <span class="inline-flex items-center gap-1">
+                <lucide-icon [img]="MapPin" [size]="13"></lucide-icon>
+                {{ fp.location }}
+              </span>
+            }
+            @if (fp.experienceYears != null) {
+              <span class="inline-flex items-center gap-1">
+                <lucide-icon [img]="Briefcase" [size]="13"></lucide-icon>
+                {{ fp.experienceYears }} an{{ fp.experienceYears > 1 ? 's' : '' }} d'expérience
+              </span>
+            }
+            @if (fp.hourlyRate != null) {
+              <span>{{ fp.hourlyRate | currency:'XOF':'symbol':'1.0-0' }}/h</span>
+            }
+          </div>
+
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-2 h-2 rounded-full" [class]="fp.availability ? 'bg-accent' : 'bg-surface-600'"></span>
+            <span class="text-xs text-ink-muted">
+              {{ fp.availability ? 'Disponible pour de nouvelles missions' : 'Non disponible actuellement' }}
+            </span>
+          </div>
+
+          @if (fp.portfolioUrl) {
+            <a [href]="fp.portfolioUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs text-accent hover:underline mb-4">
+              Voir le portfolio
+              <lucide-icon [img]="ExternalLink" [size]="12"></lucide-icon>
+            </a>
+          }
+
+          @if (fp.skills.length > 0) {
+            <div class="flex flex-wrap gap-1.5">
+              @for (skill of fp.skills; track skill.id) {
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-surface-800 text-ink-secondary">{{ skill.name }}</span>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <h2 class="text-sm font-semibold text-ink-primary mb-3">Avis reçus</h2>
+      <app-review-list [userId]="p.id" />
+    </div>
+  }
+}

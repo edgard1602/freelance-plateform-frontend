@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLinkActive } from '@angular/router';
-import { DatePipe } from '@angular/common';
 import { MessagingService } from '../../services/messaging.service';
 import { ConversationSummary } from '../../models/message.model';
+import { RelativeTimestampPipe } from '../../../../shared/ui/pipes/relative-timestamp.pipe';
 
 
 @Component({
   selector: 'app-conversation-list',
   standalone: true,
-  imports: [RouterLinkActive, DatePipe],
+  imports: [RouterLinkActive, RelativeTimestampPipe],
   templateUrl: './conversation-list.component.html',
 })
 export class ConversationListComponent {

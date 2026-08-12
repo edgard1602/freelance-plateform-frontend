@@ -26,7 +26,7 @@
           </div>
 
           <p class="text-xs text-ink-muted mb-3">
-            Avec {{ otherPartyName(contract) }}
+            Avec <a [routerLink]="['/profile', otherPartyId(contract)]" class="text-ink-secondary hover:text-accent transition-colors">{{ otherPartyName(contract) }}</a>
             @if (contract.agreedRate != null) {
               · {{ contract.agreedRate | currency:'XOF':'symbol':'1.0-0' }}
             }

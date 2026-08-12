@@ -8,6 +8,7 @@ import { TokenStorageService } from '../../core/services/token-storage.service';
 import { AuthService } from '../../features/auth/services/auth.service';
 import { NotificationService } from '../../features/notifications/services/notification.service';
 import { ThemeService } from '../../core/services/theme.service';
+import { MessagingService } from '../../features/messaging/services/messaging.service';
 
 interface NavItem {
   label: string;
@@ -27,8 +28,10 @@ export class ShellComponent implements OnInit {
   private authService = inject(AuthService);
   private notificationService = inject(NotificationService);
   private themeService = inject(ThemeService);
+  private messagingService = inject(MessagingService);
 
   readonly LayoutDashboard = LayoutDashboard;
+  readonly MessageSquare = MessageSquare;
   readonly Bell = Bell;
   readonly LogOut = LogOut;
   readonly User = User;
@@ -37,6 +40,7 @@ export class ShellComponent implements OnInit {
 
   currentUser = this.tokenStorage.currentUser;
   unreadCount = this.notificationService.unreadCount;
+  unreadMessages = this.messagingService.unreadTotal;
   theme = this.themeService.theme;
 
   navItems = computed<NavItem[]>(() => {
@@ -60,7 +64,6 @@ export class ShellComponent implements OnInit {
 
     items.push(
       { label: 'Contrats', path: '/contracts/my', icon: FileText },
-      { label: 'Messages', path: '/messages', icon: MessageSquare },
     );
 
     return items;

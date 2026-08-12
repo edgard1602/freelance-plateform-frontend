@@ -1,0 +1,17 @@
+<div class="flex items-center gap-1.5">
+  <div class="flex items-center gap-0.5">
+    @for (star of stars; track star) {
+      <lucide-icon
+        [img]="Star"
+        [size]="size()"
+        [class]="displayRating() >= star ? 'text-accent fill-accent' : 'text-surface-700'"
+      ></lucide-icon>
+    }
+  </div>
+  @if (rating() != null) {
+    <span class="text-xs text-ink-secondary font-medium">{{ rating()!.toFixed(1) }}</span>
+    <span class="text-xs text-ink-muted">({{ totalReviews() }})</span>
+  } @else {
+    <span class="text-xs text-ink-muted">Aucun avis</span>
+  }
+</div>

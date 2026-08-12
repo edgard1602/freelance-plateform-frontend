@@ -95,4 +95,7 @@ export class MyContractsComponent implements OnInit {
   hasReviewed(contractId: string): boolean {
     return this.reviewedContractIds().has(contractId);
   }
+  otherPartyId(contract: ContractDto): string {
+    return this.isClientOf(contract) ? contract.freelancerId : contract.clientId;
+  }
 }

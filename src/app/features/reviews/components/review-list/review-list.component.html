@@ -1,0 +1,27 @@
+@if (loading()) {
+  <div class="space-y-2">
+    @for (i of [1, 2]; track i) {
+      <div class="h-20 bg-surface-900 border border-surface-800 rounded-lg animate-pulse"></div>
+    }
+  </div>
+} @else if (reviews().length === 0) {
+  <div class="text-center py-8">
+    <lucide-icon [img]="MessageSquare" class="mx-auto mb-2 text-ink-muted" [size]="22"></lucide-icon>
+    <p class="text-xs text-ink-muted">Aucun avis reçu pour l'instant.</p>
+  </div>
+} @else {
+  <div class="space-y-3">
+    @for (review of reviews(); track review.id) {
+      <div class="bg-surface-900 border border-surface-800 rounded-lg p-4">
+        <div class="flex items-center justify-between gap-3 mb-1.5">
+          <p class="text-sm font-medium text-ink-primary">{{ review.reviewerName }}</p>
+          <span class="text-[11px] text-ink-muted shrink-0">{{ review.createdAt | date:'d MMM y' }}</span>
+        </div>
+        <app-rating-stars [rating]="review.rating" [size]="12" />
+        @if (review.comment) {
+          <p class="text-xs text-ink-secondary mt-2 leading-relaxed">{{ review.comment }}</p>
+        }
+      </div>
+    }
+  </div>
+}
