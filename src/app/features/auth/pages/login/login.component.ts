@@ -20,11 +20,21 @@ export class LoginComponent {
   private router = inject(Router);
 
   isLoading = signal(false);
+  showPassword = signal(false);
 
   form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
+
+  toggleShowPassword(): void {
+    this.showPassword.update((v) => !v);
+  }
+
+  onForgotPassword(event: Event): void {
+    event.preventDefault();
+    this.toast.info('Fonctionnalité bientôt disponible.');
+  }
 
   submit(): void {
     if (this.form.invalid) {

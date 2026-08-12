@@ -23,13 +23,27 @@
       </div>
 
       <div>
-        <label class="text-xs text-ink-secondary mb-1.5 block">Mot de passe</label>
-        <input
-          type="password"
-          formControlName="password"
-          class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors duration-150"
-          placeholder="••••••••"
-        />
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs text-ink-secondary block">Mot de passe</label>
+          <a href="#" (click)="onForgotPassword($event)" class="text-xs text-accent hover:text-accent-hover transition-colors">
+            Mot de passe oublié ?
+          </a>
+        </div>
+        <div class="relative">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            class="w-full bg-surface-900 border border-surface-800 rounded-lg px-3 py-2.5 pr-10 text-sm text-ink-primary focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-colors duration-150"
+            placeholder="••••••••"
+          />
+          <button
+            type="button"
+            (click)="toggleShowPassword()"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-secondary text-xs"
+          >
+            {{ showPassword() ? 'Masquer' : 'Afficher' }}
+          </button>
+        </div>
       </div>
 
       <button
@@ -38,7 +52,6 @@
         class="w-full bg-accent hover:bg-accent-hover text-surface-950 font-medium text-sm rounded-lg py-2.5 transition-all duration-150 ease-smooth shadow-glow-accent disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         @if (isLoading()) {
-          <!-- login.component.html -->
           <lucide-icon [img]="LoaderCircle" class="w-4 h-4 animate-spin" [strokeWidth]="2"></lucide-icon>
         }
         Se connecter
