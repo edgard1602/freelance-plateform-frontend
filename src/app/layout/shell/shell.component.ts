@@ -2,7 +2,7 @@ import { Component, inject, computed, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
 import {
   LucideAngularModule, LayoutDashboard, Search, FolderOpen, Inbox,
-  FileText, MessageSquare, Bell, LogOut, User, Plus, Sun, Moon
+  FileText, MessageSquare, Bell, LogOut, User, Plus, Sun, Moon, ShieldCheck, Users
 } from 'lucide-angular';
 import { TokenStorageService } from '../../core/services/token-storage.service';
 import { AuthService } from '../../features/auth/services/auth.service';
@@ -60,6 +60,13 @@ export class ShellComponent implements OnInit {
       items.push(
         { label: 'Mes candidatures', path: '/projects/my-applications', icon: Inbox },
       );
+    } else if (role === 'ADMIN') {
+      items.push(
+        { label: 'Administration', path: '/admin/dashboard', icon: ShieldCheck },
+        { label: 'Utilisateurs', path: '/admin/users', icon: Users },
+        { label: 'Modération', path: '/admin/projects', icon: FolderOpen },
+      );
+      return items;
     }
 
     items.push(

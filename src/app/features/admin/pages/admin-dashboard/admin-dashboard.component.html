@@ -1,0 +1,54 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <h1 class="text-lg font-semibold text-ink-primary mb-6">Vue d'ensemble</h1>
+
+  @if (loading()) {
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <div class="h-24 bg-surface-900 border border-surface-800 rounded-lg animate-pulse"></div>
+      }
+    </div>
+  } @else if (stats()) {
+    @if (stats(); as s) {
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg">
+          <lucide-icon [img]="Users" [size]="16" class="text-ink-muted mb-2"></lucide-icon>
+          <p class="text-xl font-semibold text-ink-primary">{{ s.totalUsers }}</p>
+          <p class="text-xs text-ink-muted">Utilisateurs</p>
+        </div>
+        <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg">
+          <lucide-icon [img]="FolderOpen" [size]="16" class="text-ink-muted mb-2"></lucide-icon>
+          <p class="text-xl font-semibold text-ink-primary">{{ s.totalProjects }}</p>
+          <p class="text-xs text-ink-muted">Projets</p>
+        </div>
+        <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg">
+          <lucide-icon [img]="FileText" [size]="16" class="text-ink-muted mb-2"></lucide-icon>
+          <p class="text-xl font-semibold text-ink-primary">{{ s.totalContracts }}</p>
+          <p class="text-xs text-ink-muted">Contrats</p>
+        </div>
+        <div class="p-4 bg-surface-900 border border-surface-800 rounded-lg">
+          <lucide-icon [img]="DollarSign" [size]="16" class="text-ink-muted mb-2"></lucide-icon>
+          <p class="text-xl font-semibold text-ink-primary">{{ s.totalRevenue | currency:'XOF':'symbol':'1.0-0' }}</p>
+          <p class="text-xs text-ink-muted">Revenu généré</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 bg-surface-900 border border-surface-800 rounded-lg">
+          <h2 class="text-sm font-semibold text-ink-primary mb-3">Utilisateurs</h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-ink-muted">Clients</span><span class="text-ink-primary">{{ s.totalClients }}</span></div>
+            <div class="flex justify-between"><span class="text-ink-muted">Freelancers</span><span class="text-ink-primary">{{ s.totalFreelancers }}</span></div>
+          </div>
+        </div>
+        <div class="p-5 bg-surface-900 border border-surface-800 rounded-lg">
+          <h2 class="text-sm font-semibold text-ink-primary mb-3">Activité</h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-ink-muted">Projets ouverts</span><span class="text-ink-primary">{{ s.openProjects }}</span></div>
+            <div class="flex justify-between"><span class="text-ink-muted">Contrats actifs</span><span class="text-ink-primary">{{ s.activeContracts }}</span></div>
+            <div class="flex justify-between"><span class="text-ink-muted">Contrats terminés</span><span class="text-ink-primary">{{ s.completedContracts }}</span></div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

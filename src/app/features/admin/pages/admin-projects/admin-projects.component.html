@@ -1,0 +1,39 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <h1 class="text-lg font-semibold text-ink-primary mb-6">Modération des projets</h1>
+
+  @if (loading()) {
+    <div class="h-64 bg-surface-900 border border-surface-800 rounded-lg animate-pulse"></div>
+  } @else {
+    <div class="space-y-2">
+      @for (project of projects(); track project.id) {
+        <div class="flex items-center justify-between gap-3 p-4 bg-surface-900 border border-surface-800 rounded-lg">
+          <div class="min-w-0">
+            <a [routerLink]="['/projects', project.id]" class="text-sm font-medium text-ink-primary hover:text-accent transition-colors">
+              {{ project.title }}
+            </a>
+            <p class="text-xs text-ink-muted mt-0.5">
+              {{ project.clientName }} · {{ project.createdAt | date:'d MMM y' }}
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs px-2 py-1 rounded-full border" [class]="statusTokens[project.status].class">
+              {{ statusTokens[project.status].label }}
+            </span>
+            <button
+              type="button"
+              (click)="deleteProject(project)"
+              [disabled]="deletingId() !== null"
+              class="text-danger hover:opacity-80 disabled:opacity-50"
+            >
+              @if (deletingId() === project.id) {
+                <lucide-icon [img]="LoaderCircle" [size]="15" class="animate-spin"></lucide-icon>
+              } @else {
+                <lucide-icon [img]="Trash2" [size]="15"></lucide-icon>
+              }
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

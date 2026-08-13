@@ -1,0 +1,79 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <h1 class="text-lg font-semibold text-ink-primary mb-6">Utilisateurs</h1>
+
+  @if (loading()) {
+    <div class="h-64 bg-surface-900 border border-surface-800 rounded-lg animate-pulse"></div>
+  } @else {
+    <div class="bg-surface-900 border border-surface-800 rounded-lg overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-surface-800/50 text-xs text-ink-muted">
+          <tr>
+            <th class="text-left px-4 py-2.5 font-medium">Nom</th>
+            <th class="text-left px-4 py-2.5 font-medium">Email</th>
+            <th class="text-left px-4 py-2.5 font-medium">Rôle</th>
+            <th class="text-left px-4 py-2.5 font-medium">Statut</th>
+            <th class="text-left px-4 py-2.5 font-medium">Inscrit le</th>
+            <th class="text-right px-4 py-2.5 font-medium">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.id) {
+            <tr class="border-t border-surface-800">
+              <td class="px-4 py-2.5">
+                @if (user.role !== 'ADMIN') {
+                  <a [routerLink]="['/profile', user.id]" class="text-ink-primary hover:text-accent transition-colors">
+                    {{ user.fullName }}
+                  </a>
+                } @else {
+                  <span class="text-ink-primary">{{ user.fullName }}</span>
+                }
+              </td>
+              <td class="px-4 py-2.5 text-ink-muted">{{ user.email }}</td>
+              <td class="px-4 py-2.5 text-ink-secondary">{{ user.role }}</td>
+              <td class="px-4 py-2.5">
+                <span class="text-[11px] px-2 py-0.5 rounded-full"
+                  [class]="user.status === 'SUSPENDED' ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent'">
+                  {{ user.status }}
+                </span>
+              </td>
+              <td class="px-4 py-2.5 text-ink-muted">{{ user.createdAt | date:'d MMM y' }}</td>
+              <td class="px-4 py-2.5 text-right">
+                <div class="flex items-center justify-end gap-3">
+                  @if (user.role !== 'ADMIN') {
+                    <button
+                      type="button"
+                      (click)="sendMessage(user)"
+                      class="text-ink-muted hover:text-accent transition-colors"
+                      title="Envoyer un message"
+                    >
+                      <lucide-icon [img]="MessageSquare" [size]="14"></lucide-icon>
+                    </button>
+                  }
+                  @if (user.role !== 'ADMIN') {
+                    <button
+                      type="button"
+                      (click)="toggleSuspend(user)"
+                      [disabled]="actingId() !== null"
+                      class="inline-flex items-center gap-1 text-xs disabled:opacity-50"
+                      [class]="user.status === 'SUSPENDED' ? 'text-accent hover:underline' : 'text-danger hover:underline'"
+                    >
+                      @if (actingId() === user.id) {
+                        <lucide-icon [img]="LoaderCircle" [size]="12" class="animate-spin"></lucide-icon>
+                      } @else if (user.status === 'SUSPENDED') {
+                        <lucide-icon [img]="ShieldCheck" [size]="12"></lucide-icon>
+                        Réactiver
+                      } @else {
+                        <lucide-icon [img]="ShieldOff" [size]="12"></lucide-icon>
+                        Suspendre
+                      }
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
